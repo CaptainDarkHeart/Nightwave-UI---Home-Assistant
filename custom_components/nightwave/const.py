@@ -1,6 +1,6 @@
 """Nightwave settings shared by the integration and its optional entities."""
 DOMAIN = "nightwave"
-VERSION = "0.3.4"
+VERSION = "0.4.0"
 FEATURES = {
     "theme": "Theme", "fonts": "Fonts", "depth": "Card depth",
     "icons": "Sculpted icons", "particles": "Particles and aurora",
@@ -9,6 +9,7 @@ FEATURES = {
     "sliders": "Custom sliders", "dial": "Thermostat dial details",
     "reduced_effects": "Reduced effects",
 }
-DEFAULTS = {**dict.fromkeys(FEATURES, True), "reduced_effects": False,
-            "dashboard": "lovelace", "duration": 1000, "fan_entities": ""}
+DEFAULTS = {**dict.fromkeys(FEATURES, True), "fonts": False, "particles": False,
+            "reduced_effects": False, "dashboard": "lovelace",
+            "duration": 1000, "fan_entities": ""}
 SIGNAL = f"{DOMAIN}_updated"

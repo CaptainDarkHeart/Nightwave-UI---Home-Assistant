@@ -16,7 +16,8 @@ class SettingsTests(unittest.TestCase):
         for patch in [{'theme':'false'},{'duration':True},{'duration':float('nan')},{'duration':249},{'duration':2501},{'dashboard':''},{'dashboard':'../config'},{'dashboard':'lovelace?x=y'},{'fan_entities':'light.demo'},{'unknown':True},None,[]]:
             with self.subTest(patch=patch),self.assertRaises(ValueError):validate_patch(patch)
     def test_partial_update(self):
-        patch=validate_patch({'particles':False})
-        self.assertEqual(patch,{'particles':False})
-        self.assertTrue(DEFAULTS['particles'])
+        patch=validate_patch({'particles':True})
+        self.assertEqual(patch,{'particles':True})
+        self.assertFalse(DEFAULTS['particles'])
+        self.assertFalse(DEFAULTS['fonts'])
 if __name__=='__main__':unittest.main()

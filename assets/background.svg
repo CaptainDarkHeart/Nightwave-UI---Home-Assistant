@@ -1,1 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="2560" viewBox="0 0 1440 2560"><defs><radialGradient id="a" cx="85%" cy="0%" r="90%"><stop stop-color="#42136b"/><stop offset=".55" stop-color="#220c3b"/><stop offset="1" stop-color="#170829"/></radialGradient></defs><path fill="url(#a)" d="M0 0h1440v2560H0z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="2560" viewBox="0 0 1440 2560">
+  <defs>
+    <linearGradient id="base" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#15212c"/>
+      <stop offset="50%" stop-color="#1d1f28"/>
+      <stop offset="100%" stop-color="#2a1a1b"/>
+    </linearGradient>
+    <radialGradient id="sky" cx="8%" cy="8%" r="64%">
+      <stop offset="0%" stop-color="#1d3142" stop-opacity="1"/>
+      <stop offset="50%" stop-color="#1d3142" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#1d3142" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ember" cx="90%" cy="90%" r="66%">
+      <stop offset="0%" stop-color="#3e211d" stop-opacity="1"/>
+      <stop offset="50%" stop-color="#3e211d" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#3e211d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1440" height="2560" fill="url(#base)"/>
+  <rect width="1440" height="2560" fill="url(#sky)"/>
+  <rect width="1440" height="2560" fill="url(#ember)"/>
+</svg>

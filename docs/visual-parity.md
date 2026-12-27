@@ -4,14 +4,14 @@ Nightwave includes the following reusable styles, animations, and controls.
 
 | Area | Result |
 | --- | --- |
-| Persistent particles and animated aurora | Persistent animated background with configurable dashboard scope |
+| Particles and aurora | Optional animated background, off by default, with configurable dashboard scope |
 | Liquid view reveal | Organic reveal using native browser animation; configurable duration |
 | Sculpted SVG icons | Runtime depth and shading for existing SVG icons |
 | Device and weather animation | State-aware effects and animated weather scenery |
 | Weather scrolling fix | Included; scoped to selected dashboards |
-| Large sky toggles and brightness sliders | Dimensional controls with animated state changes |
-| Tile icon housing and entrance | Raised icon housing and animated tile entrance |
-| Fonts and theme | Bundled fonts, theme variables, and embedded purple SVG background |
+| Large sculpted toggles and brightness sliders | Dimensional controls with animated state changes |
+| Tile icon housing and entrance | Raised icon housing with active-state glow |
+| Fonts and theme | Theme variables, embedded gradient background, and optional bundled fonts |
 | Thermostat | Example updated to the latest dial strokes, handle depth and numeric typography; Mode/Preset/Fan controls retained |
 | Standard button cards | Added missing raised icon housing and pressed state |
 | Compact entity toggles | Added recessed track and raised thumb styling |

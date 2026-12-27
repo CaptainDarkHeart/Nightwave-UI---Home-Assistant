@@ -1,3 +1,12 @@
+## 0.4.0: Afterglow restyle
+
+- Replace the purple and cyan palette with Afterglow: dark slate and ember gradients, blue for active states, apricot for heat and sensor graphs.
+- Restyle cards, tiles, buttons, toggles, sliders, thermostat dial, weather scene, header and optional profile theme.
+- **Changed default:** particles and aurora are now off. This also applies to existing installations that never set the option. Turn on **Particles and aurora** to restore them.
+- **Changed default:** bundled Outfit and Space Grotesk fonts are now off in favour of Roboto. Turn on **Fonts** to restore them.
+- Calm the motion: remove tile and link entrance animations, card and weather background drift, floating navigation buttons and thermostat pulsing. State-aware icon and weather animation remain.
+- Toggles no longer draw the day/night sky, stars and clouds.
+
 ## 0.3.4 — slider tooltip visibility
 
 - Hide brightness value bubbles while idle, including sticky touch-hover states that could display 1% for an off light.

@@ -25,8 +25,8 @@ try:
             page.goto(base+'/demo/one')
             page.evaluate("async()=>await import('/dist/nightwave-ui.js?dashboard=demo&duration=600')")
             page.wait_for_timeout(150)
-            assert page.locator('nightwave-particles').count()==1
-            assert page.locator('hui-root').evaluate("e=>e.style.getPropertyValue('--primary-color')")=='#35f1d2'
+            assert page.locator('nightwave-particles').count()==0
+            assert page.locator('hui-root').evaluate("e=>e.style.getPropertyValue('--primary-color')")=='#67d0ff'
             assert page.locator('[data-nightwave-theme]').count()==1
             assert page.locator('ha-control-switch').evaluate('e=>e.shadowRoot.adoptedStyleSheets.length')==1
             for dest in ['two','one','two']:

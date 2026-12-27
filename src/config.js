@@ -7,7 +7,7 @@ const nwFeatures = {
  sliders:'Custom sliders',dial:'Thermostat dial details',reduced_effects:'Reduced effects',
 };
 const nwDefaults={...Object.fromEntries(Object.keys(nwFeatures).map(k=>[k,true])),
- reduced_effects:false,dashboard:'lovelace',duration:1000,fan_entities:''};
+ fonts:false,particles:false,reduced_effects:false,dashboard:'lovelace',duration:1000,fan_entities:''};
 const nwClean = raw => {
  const out={};if(!raw||typeof raw!=='object')return out;
  for(const key of Object.keys(nwFeatures))if(typeof raw[key]==='boolean')out[key]=raw[key];

@@ -6,6 +6,7 @@
  delete variables.modes;
  function restore(root){const saved=applied.get(root);if(!saved)return;
   for(const [key,[value,priority]] of saved){if(value)root.style.setProperty(key,value,priority);else root.style.removeProperty(key);}
+  root.shadowRoot?.querySelector('#nightwave-header-style')?.remove();
   root.removeAttribute('data-nightwave-theme');applied.delete(root);
  }
  function apply(root){if(!nw.active()||!root.isConnected){restore(root);return;}
@@ -18,6 +19,11 @@
   }
   saved.set('background',[root.style.getPropertyValue('background'),root.style.getPropertyPriority('background')]);
   root.style.background='var(--lovelace-background)';
+  if(root.shadowRoot&&!root.shadowRoot.querySelector('#nightwave-header-style')){
+   const s=document.createElement('style');s.id='nightwave-header-style';
+   s.textContent='.header{background:linear-gradient(90deg,#172330 0%,#211f28 54%,#2b1d1e 100%)!important;border-bottom:1px solid rgba(235,192,170,0.14)!important}';
+   root.shadowRoot.append(s);
+  }
   root.setAttribute('data-nightwave-theme','');applied.set(root,saved);
  }
  function scan(root){const direct=root.querySelector('hui-root');if(direct){apply(direct);return;}

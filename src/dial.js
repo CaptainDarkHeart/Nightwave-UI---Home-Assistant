@@ -12,8 +12,8 @@
   const point=(v,r)=>{const angle=(135+(v-min)/(max-min)*270)*Math.PI/180;return [160+Math.cos(angle)*r,160+Math.sin(angle)*r]};
   const step=max-min>50?2:1,labelStep=max-min>50?20:5;
   for(let v=Math.ceil(min/step)*step;v<=max;v+=step){const major=v%labelStep===0,medium=v%(labelStep/2)===0;const [x1,y1]=point(v,130),[x2,y2]=point(v,major?122:medium?124:126);
-   const tick=document.createElementNS(ns,'line');for(const [k,val]of Object.entries({x1,y1,x2,y2,stroke:major?'#dccdf0':'#9579b3','stroke-width':major?1.5:1,'stroke-linecap':'round',opacity:major?.85:.45}))tick.setAttribute(k,val);detail.append(tick);
-   if(major){const [x,y]=point(v,111),text=document.createElementNS(ns,'text');text.setAttribute('x',x);text.setAttribute('y',y);text.setAttribute('text-anchor','middle');text.setAttribute('dominant-baseline','central');text.setAttribute('fill','#bfaace');text.style.font='500 9px "Space Grotesk",sans-serif';text.textContent=String(v);detail.append(text)}
+   const tick=document.createElementNS(ns,'line');for(const [k,val]of Object.entries({x1,y1,x2,y2,stroke:major?'#e5dcd6':'#9c908b','stroke-width':major?1.5:1,'stroke-linecap':'round',opacity:major?.85:.45}))tick.setAttribute(k,val);detail.append(tick);
+   if(major){const [x,y]=point(v,111),text=document.createElementNS(ns,'text');text.setAttribute('x',x);text.setAttribute('y',y);text.setAttribute('text-anchor','middle');text.setAttribute('dominant-baseline','central');text.setAttribute('fill','#d2c6bf');text.style.font='500 9px Roboto,sans-serif';text.textContent=String(v);detail.append(text)}
   }
   svg.append(detail);
  }

@@ -1,6 +1,6 @@
 # Nightwave UI
 
-Purple and cyan motion, sculpted icons, an organic liquid view reveal, and animated weather for Home Assistant. Version **0.3.4**. One repository contains the theme, UI, optional settings integration, and device settings card.
+A calm dark palette with apricot and blue accents (Afterglow), sculpted icons, an organic liquid view reveal, and animated weather for Home Assistant. Version **0.4.0**. One repository contains the theme, UI, optional settings integration, and device settings card.
 
 [![Open Nightwave in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=nextcode4u&repository=Nightwave-UI---Home-Assistant&category=integration)
 
@@ -9,6 +9,8 @@ Purple and cyan motion, sculpted icons, an organic liquid view reveal, and anima
 [Releases and downloads](https://github.com/nextcode4u/Nightwave-UI---Home-Assistant/releases) · [Report an issue](https://github.com/nextcode4u/Nightwave-UI---Home-Assistant/issues)
 
 ## Preview
+
+These screenshots show the 0.3.x purple palette. Version 0.4.0 changes the colours, toggles and ambient motion.
 
 Screenshots of rendered Home Assistant components with **sample devices and readings**. This illustrates a possible layout; the package styles your dashboard rather than installing this layout automatically. The sculpted thermostat uses the included optional card-mod example. The full weather example uses weather-forecast-extended-card with sample daily/hourly forecasts and the bundled animated landscape.
 
@@ -47,14 +49,14 @@ See the [reusable UI features](docs/visual-parity.md) for included styles, contr
 ## Features
 
 - Device-specific preferences, administrator-managed household defaults, and optional automation entities.
-- Persistent particle/aurora background; hidden-tab and reduced-motion handling.
+- Static gradient background by default, with an optional particle/aurora layer; hidden-tab and reduced-motion handling.
 - Organic liquid navigation reveal, configurable duration (default 1 second).
 - Shaded existing icons, state-aware light/fan/HVAC/media animation.
 - Weather landscape with wind-driven trees, clouds, rain/snow, birds and night sky.
-- Thermostat tick marks; optional large day/night toggle styling.
+- Thermostat tick marks; optional large sculpted toggle styling.
 - `nightwave-glance`, `nightwave-meters`, `nightwave-neon-link`, and collapsed `nightwave-details` cards.
 - Raised standard button icons, compact entity switches, and opt-in custom-card surface styles.
-- Locally bundled Outfit and Space Grotesk fonts, with their licenses.
+- Roboto typography by default. Outfit and Space Grotesk are bundled locally, with their licenses, and can be switched on.
 
 ## Install: one package
 
@@ -141,21 +143,21 @@ Set options in the resource URL. Reload the browser after changing options.
 | `dashboard` | `lovelace` | Dashboard URL prefix without leading slash; comma-separated prefixes supported. |
 | `duration` | `1000` | Liquid reveal duration in milliseconds, clamped to 250–2500. |
 | `theme` | `true` | Automatically theme the selected dashboard. |
-| `particles` | `true` | Background particles and aurora. |
+| `particles` | `false` | Background particles and aurora. |
 | `transitions` | `true` | Liquid reveal and weather condition particle reveal. |
-| `motion` | `true` | State-aware icons and ambient card animation. |
+| `motion` | `true` | State-aware icon and weather animation. |
 | `icons` | `true` | Sculpted shading of existing SVG icons. |
 | `weather` | `true` | Landscape in weather-forecast-extended-card. |
 | `weather-touch` | `true` | Forecast scroll gesture adjustment. |
 | `dial` | `true` | Tick marks on the native thermostat dial. |
-| `fonts` | `true` | Locally bundled font declarations. |
-| `depth` | `true` | Raised tile-icon backgrounds, inset highlights and tile entrance effects. |
+| `fonts` | `false` | Locally bundled font declarations. |
+| `depth` | `true` | Raised tile-icon backgrounds, inset highlights and active-state glow. |
 | `sliders` | `true` | Sculpted gradient tracks, raised handles and droplet value labels on native sliders. |
-| `controls` | `true` | Large sky toggles; disable if your tile layout is too compact. |
+| `controls` | `true` | Large sculpted toggles; disable if your tile layout is too compact. |
 | `cards`, `links` | `true` | Register the optional Nightwave cards. |
 | `fan_entities` | empty | Comma-separated entity IDs for switches that operate fans. Native `fan` entities work automatically. |
 
-For a less powerful phone, try `&particles=false&motion=false`. To disable the liquid reveal entirely, use `&transitions=false`. Operating-system reduced motion disables the reveal and other movement.
+For a less powerful phone, try `&motion=false`. Particles are already off by default. To disable the liquid reveal entirely, use `&transitions=false`. Operating-system reduced motion disables the reveal and other movement.
 
 ## System dashboard example
 
@@ -205,7 +207,7 @@ path: /lovelace/living-room
 room: true
 ```
 
-`examples/thermostat.yaml` includes Mode, Preset and Fan dropdowns plus the original sculpted thermostat styling using **card-mod**, which must be installed separately. Remove Preset or Fan if your thermostat does not expose those modes. Brightness sliders are styled automatically by the bundle. `examples/brightness.yaml` is an optional card-mod alternative for users who disable `sliders`. `examples/toggle.yaml` shows a native toggle tile; sky styling is enabled by default. The package does not require card-mod for its basic theme, particles or transitions.
+`examples/thermostat.yaml` includes Mode, Preset and Fan dropdowns plus the original sculpted thermostat styling using **card-mod**, which must be installed separately. Remove Preset or Fan if your thermostat does not expose those modes. Brightness sliders are styled automatically by the bundle. `examples/brightness.yaml` is an optional card-mod alternative for users who disable `sliders`. `examples/toggle.yaml` shows a native toggle tile; the large toggle styling is enabled by default. The package does not require card-mod for its basic theme, particles or transitions.
 
 Weather landscape enhancement requires **weather-forecast-extended-card**, installed separately through HACS. Other optional integrations with **button-card** and native thermostat/tile controls activate only when those elements are present. Third-party cards are not bundled.
 
@@ -246,7 +248,7 @@ python tests/test_settings.py
 python tests/test_parity_browser.py
 ```
 
-Canonical theme values live in `assets/theme.json`. The build embeds them and generates `themes/nightwave.yaml` (JSON syntax is valid YAML). It writes identical frontend bundles to `dist/nightwave-ui.js` (standalone) and `custom_components/nightwave/www/nightwave-ui.js` (integration). Commit both outputs whenever source changes. Complete the [release checklist](docs/release.md) before publishing/tagging `v0.3.4`.
+Canonical theme values live in `assets/theme.json`. The build embeds them and generates `themes/nightwave.yaml` (JSON syntax is valid YAML). It writes identical frontend bundles to `dist/nightwave-ui.js` (standalone) and `custom_components/nightwave/www/nightwave-ui.js` (integration). Commit both outputs whenever source changes. Complete the [release checklist](docs/release.md) before publishing/tagging `v0.4.0`.
 
 ## Uninstall
 
