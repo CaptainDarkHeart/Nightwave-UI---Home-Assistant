@@ -1,4 +1,44 @@
+# Dependencies and build caches
 node_modules/
 __pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Note: dist/ and custom_components/nightwave/www/ are committed on purpose
+# (HACS installs from them and CI checks they match the source).
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+secrets.yaml
+*.pem
+*.key
+*.token
+
+# Home Assistant runtime data (from local testing)
+.storage/
+*.db
+*.db-shm
+*.db-wal
+*.log
+
+# Local AI assistant files
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+*~
 .DS_Store
+Thumbs.db
+
+# Archives and local scratch
 *.zip
+test-results/
+playwright-report/
